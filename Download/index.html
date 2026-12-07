@@ -3,9 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="icon" type="image/jpeg" href="/ModpackZone/BrassCasing.jpg">
+  <link rel="icon" type="image/jpeg" href="../BrassCasing.jpg">
   <title>ModpackZone — Downloads</title>
   <link rel="stylesheet" href="downloadpage.css">
+  <link rel="stylesheet" href="../navbar.css">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 
 </head>
@@ -13,20 +14,28 @@
 <body>
 
   <!-- NAVBAR LOADER (your original code unchanged) -->
-  <div id="navbar"></div>
+  <div id="navbar" data-site-root="../"></div>
 
   <script>
-    fetch("/ModpackZone/navbar.html")
+    fetch("../navbar.html")
       .then(response => response.text())
       .then(data => {
         document.getElementById("navbar").innerHTML = data;
 
+        const siteRoot = document.getElementById("navbar").dataset.siteRoot;
         const links = document.querySelectorAll("#navbar a");
-        const currentPage = window.location.pathname.split("/").pop();
+        const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/+$/, "");
 
         links.forEach(link => {
-          const linkPage = link.getAttribute("href");
-          if (linkPage === currentPage) {
+          const href = link.getAttribute("href");
+          if (href && !href.startsWith("https://")) {
+            link.setAttribute("href", `${siteRoot}${href}`);
+          }
+
+          const linkPath = new URL(link.getAttribute("href"), window.location.href).pathname
+            .replace(/index\.html$/, "")
+            .replace(/\/+$/, "");
+          if (linkPath === currentPath) {
             const wrapper = document.createElement("current");
             link.parentElement.replaceWith(wrapper);
             wrapper.appendChild(link.parentElement.cloneNode(true));
@@ -42,7 +51,7 @@
     <!-- Link to legacy downloads page -->
     <div class="old-link">
       Looking for old modpacks?  
-      <a href="/ModpackZone/downloadpage.html">Click here for the legacy downloads page</a>.
+      <a href="../downloadpage.html">Click here for the legacy downloads page</a>.
     </div>
 
     <div class="download-grid" id="downloadGrid">

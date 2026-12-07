@@ -4,7 +4,8 @@
   <meta charset="UTF-8">
   <title>ModpackZone</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" type="image/jpeg" href="/ModpackZone/BrassCasing.jpg">
+  <link rel="stylesheet" href="../../navbar.css">
+  <link rel="icon" type="image/jpeg" href="../../BrassCasing.jpg">
 </head>
 <body>
 
@@ -48,22 +49,30 @@ fetch("images.json")
 </script>
 
 <body class="navbar">
-  <div id="navbar"></div>
+  <div id="navbar" data-site-root="../../"></div>
 
 <script>
-    fetch("/ModpackZone/navbar.html")
+    fetch("../../navbar.html")
       .then(response => response.text())
       .then(data => {
         // Insert navbar HTML
         document.getElementById("navbar").innerHTML = data;
 
         // Find and wrap the current page link
+        const siteRoot = document.getElementById("navbar").dataset.siteRoot;
         const links = document.querySelectorAll("#navbar a");
-        const currentPage = window.location.pathname.split("/").pop();
+        const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/+$/, "");
 
         links.forEach(link => {
-          const linkPage = link.getAttribute("href");
-          if (linkPage === currentPage) {
+          const href = link.getAttribute("href");
+          if (href && !href.startsWith("https://")) {
+            link.setAttribute("href", `${siteRoot}${href}`);
+          }
+
+          const linkPath = new URL(link.getAttribute("href"), window.location.href).pathname
+            .replace(/index\.html$/, "")
+            .replace(/\/+$/, "");
+          if (linkPath === currentPath) {
             const wrapper = document.createElement("current");
             link.parentElement.replaceWith(wrapper);
             wrapper.appendChild(link.parentElement.cloneNode(true));
