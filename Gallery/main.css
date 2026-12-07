@@ -93,9 +93,9 @@ body {
 }
 
 .tag {
-    padding: 4px 10px;
+    padding: 5px 10px;
     border-radius: 999px;
-    font-size: 0.75rem;
+    font-size: 0.85rem;
     font-weight: 600;
     color: white;
     user-select: none;
@@ -122,6 +122,7 @@ body {
     gap: 6px;
 
     padding: 10px 18px;
+    font-size: 20px;
     margin-top: 16px; /* Add this */
 
     border-radius: 12px;
