@@ -14,7 +14,7 @@
 <body>
 
   <!-- NAVBAR LOADER (your original code unchanged) -->
-  <div id="navbar" data-site-root="../"></div>
+  <div id="navbar"></div>
 
   <script>
     fetch("../navbar.html")
@@ -22,16 +22,21 @@
       .then(data => {
         document.getElementById("navbar").innerHTML = data;
 
-        const siteRoot = document.getElementById("navbar").dataset.siteRoot;
+        const isGitHubPages = window.location.hostname === "supersaver1164.github.io";
+        const basePath = isGitHubPages ? "/ModpackZone/" : "/";
+
+        document.querySelectorAll("#navbar a").forEach(link => {
+          const href = link.getAttribute("href");
+
+          if (href && !href.startsWith("http")) {
+            link.href = basePath + href.replace(/^\/+/, "");
+          }
+        });
+
         const links = document.querySelectorAll("#navbar a");
         const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/+$/, "");
 
         links.forEach(link => {
-          const href = link.getAttribute("href");
-          if (href && !href.startsWith("https://")) {
-            link.setAttribute("href", `${siteRoot}${href}`);
-          }
-
           const linkPath = new URL(link.getAttribute("href"), window.location.href).pathname
             .replace(/index\.html$/, "")
             .replace(/\/+$/, "");
