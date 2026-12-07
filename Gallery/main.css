@@ -127,13 +127,13 @@ body {
     border-radius: 12px;
     border: none;
 
-    background: linear-gradient(135deg,#4f8cff,#2563eb);
+    /* background: linear-gradient(135deg,#4f8cff,#2563eb); */
     color: white;
     font-weight: 600;
 
     cursor: pointer;
     transition: all .2s ease;
-    box-shadow: 0 8px 20px rgba(37,99,235,.25);
+    /* box-shadow: 0 8px 20px rgba(37,99,235,.25); */
     text-decoration: none;
 }
 
@@ -144,6 +144,35 @@ body {
 
 .view-btn:active {
     transform: translateY(0);
+}
+/* GALLERY - ORIGINAL BLUE */
+.view-gallery {
+    background: linear-gradient(135deg, #4f8cff, #2563eb);
+    box-shadow: 0 8px 20px rgba(37,99,235,.25);
+}
+
+.view-gallery:hover {
+    box-shadow: 0 12px 30px rgba(37,99,235,.35);
+}
+
+/* GREY */
+.view-grey {
+    background: linear-gradient(135deg, #777, #444);
+    box-shadow: 0 8px 20px rgba(0,0,0,.25);
+}
+
+.view-grey:hover {
+    box-shadow: 0 12px 30px rgba(0,0,0,.4);
+}
+
+/* BLUEMAP */
+.view-bluemap {
+    background: linear-gradient(135deg, #35a88b, #176b59);
+    box-shadow: 0 8px 20px rgba(33,140,116,.25);
+}
+
+.view-bluemap:hover {
+    box-shadow: 0 12px 30px rgba(33,140,116,.4);
 }
 
 /* .overlay {
